@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Quad WebView</string>
+    <string name="go">Ir</string>
+    <string name="reload">Recarregar</string>
+    <string name="address_hint">URL ou busca</string>
+    <string name="profile_unavailable">Este dispositivo não oferece perfis isolados no WebView. Atualize o Android System WebView para usar as quatro sessões independentes.</string>
+</resources>

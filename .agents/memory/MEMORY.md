@@ -1,0 +1,1 @@
+- [WebView session isolation](webview-isolation.md) — use AndroidX multi-profile for four isolated WebViews in one Activity; data-directory suffixes are process-wide.

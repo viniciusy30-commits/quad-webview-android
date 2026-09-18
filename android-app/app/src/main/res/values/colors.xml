@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="toolbar_background">#E8EDF5</color>
+    <color name="screen_background">#CBD4E2</color>
+    <color name="pane_background">#FFFFFF</color>
+    <color name="primary_text">#172033</color>
+    <color name="secondary_text">#56647A</color>
+    <color name="accent">#315BEA</color>
+</resources>
