@@ -224,7 +224,6 @@ class MainActivity : Activity() {
         panes.forEach { pane ->
             pane.webView?.apply {
                 stopLoading()
-                webViewClient = null
                 destroy()
             }
             pane.webView = null
@@ -255,7 +254,7 @@ private object LinearLayoutFactory {
         val address = EditText(activity).apply {
             hint = activity.getString(R.string.address_hint)
             textSize = 12f
-            singleLine = true
+            setSingleLine(true)
             maxLines = 1
             imeOptions = EditorInfo.IME_ACTION_GO
             inputType = android.text.InputType.TYPE_CLASS_TEXT or
@@ -288,9 +287,7 @@ private object LinearLayoutFactory {
         val reload = ImageButton(activity).apply {
             setImageResource(android.R.drawable.ic_popup_sync)
             contentDescription = activity.getString(R.string.reload)
-            minWidth = 0
             minimumWidth = 0
-            minHeight = 0
             minimumHeight = 0
             setPadding(0, 0, 0, 0)
             background = null
