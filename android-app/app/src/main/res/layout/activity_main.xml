@@ -1,71 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<com.replit.quadwebview.WebAwareScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/panes_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/screen_background">
+    android:background="@color/screen_background"
+    android:fillViewport="true"
+    android:scrollbars="vertical">
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/vertical_middle"
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/panes_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5" />
+        android:background="@color/screen_background">
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/horizontal_middle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.5" />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/vertical_middle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.5" />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/horizontal_middle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.33333334" />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/horizontal_two_thirds"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.6666667" />
 
-    <FrameLayout
-        android:id="@+id/pane_1"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_margin="1dp"
-        android:background="@drawable/pane_background"
-        android:padding="2dp"
-        app:layout_constraintBottom_toBottomOf="@id/horizontal_middle"
-        app:layout_constraintEnd_toEndOf="@id/vertical_middle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <FrameLayout
-        android:id="@+id/pane_2"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_margin="1dp"
-        android:background="@drawable/pane_background"
-        android:padding="2dp"
-        app:layout_constraintBottom_toBottomOf="@id/horizontal_middle"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@id/vertical_middle"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <FrameLayout
-        android:id="@+id/pane_3"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_margin="1dp"
-        android:background="@drawable/pane_background"
-        android:padding="2dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@id/vertical_middle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/horizontal_middle" />
-
-    <FrameLayout
-        android:id="@+id/pane_4"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_margin="1dp"
-        android:background="@drawable/pane_background"
-        android:padding="2dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@id/vertical_middle"
-        app:layout_constraintTop_toBottomOf="@id/horizontal_middle" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <FrameLayout
+            android:id="@+id/pane_1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:background="@drawable/pane_background"
+            android:padding="2dp"
+            app:layout_constraintBottom_toTopOf="@id/horizontal_middle"
+            app:layout_constraintEnd_toStartOf="@id/vertical_middle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+        <FrameLayout
+            android:id="@+id/pane_2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:background="@drawable/pane_background"
+            android:padding="2dp"
+            app:layout_constraintBottom_toTopOf="@id/horizontal_middle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/vertical_middle"
+            app:layout_constraintTop_toTopOf="parent" />
+        <FrameLayout
+            android:id="@+id/pane_3"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:background="@drawable/pane_background"
+            android:padding="2dp"
+            app:layout_constraintBottom_toTopOf="@id/horizontal_two_thirds"
+            app:layout_constraintEnd_toStartOf="@id/vertical_middle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/horizontal_middle" />
+        <FrameLayout
+            android:id="@+id/pane_4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:background="@drawable/pane_background"
+            android:padding="2dp"
+            app:layout_constraintBottom_toTopOf="@id/horizontal_two_thirds"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/vertical_middle"
+            app:layout_constraintTop_toBottomOf="@id/horizontal_middle" />
+        <FrameLayout
+            android:id="@+id/pane_5"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:background="@drawable/pane_background"
+            android:padding="2dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/vertical_middle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/horizontal_two_thirds" />
+        <FrameLayout
+            android:id="@+id/pane_6"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:background="@drawable/pane_background"
+            android:padding="2dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/vertical_middle"
+            app:layout_constraintTop_toBottomOf="@id/horizontal_two_thirds" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.replit.quadwebview.WebAwareScrollView>

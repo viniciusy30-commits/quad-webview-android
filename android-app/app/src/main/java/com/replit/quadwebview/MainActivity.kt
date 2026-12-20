@@ -42,16 +42,29 @@ class MainActivity : Activity() {
         panes += createPane(R.id.pane_2)
         panes += createPane(R.id.pane_3)
         panes += createPane(R.id.pane_4)
+        panes += createPane(R.id.pane_5)
+        panes += createPane(R.id.pane_6)
+
+        val scroll = findViewById<View>(R.id.panes_scroll)
+        val content = findViewById<View>(R.id.panes_content)
+        scroll.post {
+            val viewportHeight = scroll.height
+            if (viewportHeight > 0) {
+                content.layoutParams = content.layoutParams.apply {
+                    height = viewportHeight + viewportHeight / 2
+                }
+            }
+        }
 
         /*
          * WebView.setDataDirectorySuffix() is process-wide and can only be set
-         * once per process. It cannot provide four different data directories
-         * to four WebViews inside this one Activity.
+         * once per process. It cannot provide six different data directories
+         * to six WebViews inside this one Activity.
          *
          * Putting each WebView in an android:process would not solve the layout:
          * an Activity's child views cannot live in another process, and each
          * process would render a separate window. AndroidX WebKit's MULTI_PROFILE
-         * API is the correct same-process solution for this 2x2 layout.
+         * API keeps all six sessions isolated in this same Activity.
          */
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
             showProfileUnavailableState()
