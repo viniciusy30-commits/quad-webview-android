@@ -46,12 +46,16 @@ class MainActivity : Activity() {
         panes += createPane(R.id.pane_6)
 
         val scroll = findViewById<View>(R.id.panes_scroll)
-        val content = findViewById<View>(R.id.panes_content)
+        val originalGrid = findViewById<View>(R.id.original_grid)
+        val additionalGrid = findViewById<View>(R.id.additional_grid)
         scroll.post {
             val viewportHeight = scroll.height
             if (viewportHeight > 0) {
-                content.layoutParams = content.layoutParams.apply {
-                    height = viewportHeight + viewportHeight / 2
+                originalGrid.layoutParams = originalGrid.layoutParams.apply {
+                    height = viewportHeight
+                }
+                additionalGrid.layoutParams = additionalGrid.layoutParams.apply {
+                    height = viewportHeight / 2
                 }
             }
         }
